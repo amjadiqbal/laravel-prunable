@@ -1,0 +1,49 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:G;src:url(fonts/Gloock-Regular.ttf)}
+@font-face{font-family:M;src:url(fonts/IBMPlexMono-Regular.ttf)}
+@font-face{font-family:H;src:url(fonts/NothingYouCouldDo-Regular.ttf)}
+html,body{margin:0;overflow:hidden}svg{display:block}
+</style></head><body><svg id="s" xmlns="http://www.w3.org/2000/svg"></svg><script>
+const q=new URLSearchParams(location.search),card=q.get('view')==='card',dark=q.get('theme')==='dark';
+const W=1280,H=card?640:480,s=document.getElementById('s');s.setAttribute('width',W);s.setAttribute('height',H);s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const P={sur:dark?'#151A17':'#E4E7E0',sheet:'#F4F3EC',ink:'#1B211D',stem:'#1F4D2B',leaf:'#2E7D46',stale:'#C9D3C4',red:'#D62828',tape:'#DCE3E8',mute:dark?'#9AA59D':'#5C665F'};
+let o='';const t=(x,y,str,f,sz,fill,ex='')=>o+=`<text x="${x}" y="${y}" font-family="${f}" font-size="${sz}" fill="${fill}" ${ex}>${str}</text>`;
+o+=`<rect width="${W}" height="${H}" fill="${P.sur}"/>`;
+// title column
+const tx=64,ty=card?150:118;
+t(tx,ty,'laravel-prunable','G',card?68:58,dark?'#EEF0EA':P.ink);
+t(tx,ty+46,"Laravel's Prunable models for Laravel Rust.",'M',card?21:18,P.mute);
+t(tx,ty+74,'Old rows go; fresh rows stay.','M',card?21:18,P.mute);
+t(tx,H-44,'amjadiqbal / laravel-rust — No. 10','M',14,P.mute);
+// sheet
+const sx=card?660:640,sy=card?56:36,sw=card?560:580,sh=H-(card?112:72);
+o+=`<g transform="rotate(-1.2 ${sx+sw/2} ${sy+sh/2})"><rect x="${sx+6}" y="${sy+8}" width="${sw}" height="${sh}" fill="#000" opacity=".12"/><rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" fill="${P.sheet}"/>`;
+// stem
+const bx=sx+sw*0.42,by=sy+sh-70,topy=sy+40;
+o+=`<path d="M${bx} ${by} C ${bx-10} ${by-120}, ${bx+24} ${by-220}, ${bx+6} ${topy}" stroke="${P.stem}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const leaves=[[0.12,-1,'2026-12-24',1],[0.22,1,'2026-12-20',1],[0.44,-1,'2026-11-02',0],[0.57,1,'2026-10-14',0],[0.70,-1,'2026-09-30',0],[0.83,1,'2026-08-11',0]];
+const n=leaves.length;
+leaves.forEach(([f,side,d,fresh],i)=>{
+  const y=topy+(by-topy)*f+10,x=bx+6*Math.sin(f*6);const L=card?92:78,Wd=L*0.42;
+  const ex=x+side*L,ey=y-18;
+  const path=`M${x} ${y} Q ${x+side*L*0.5} ${y-Wd-14} ${ex} ${ey} Q ${x+side*L*0.55} ${y+Wd-12} ${x} ${y}Z`;
+  o+=`<path d="${path}" fill="${fresh?P.leaf:P.stale}" stroke="${fresh?P.stem:'#A7B4A3'}" stroke-width="1.5"/>`;
+  o+=`<path d="M${x} ${y} Q ${x+side*L*0.5} ${y-12} ${ex} ${ey}" stroke="${fresh?'#CFE3D3':'#E9EDE6'}" stroke-width="1.2" fill="none"/>`;
+  const lx=side>0?ex+10:ex-10;t(lx,ey+4,d,'M',12,fresh?P.ink:'#7D877F',side>0?'':'text-anchor="end"');
+});
+// cut line between fresh and stale
+const cy=topy+(by-topy)*0.32+10;
+o+=`<line x1="${sx+24}" y1="${cy}" x2="${sx+sw-24}" y2="${cy}" stroke="${P.red}" stroke-width="2" stroke-dasharray="9 6"/>`;
+t(sx+sw-26,cy-8,'prunable(): older than 30 days','M',12,P.red,'text-anchor="end"');
+// tape strips
+[[bx-22,by-8,-8],[bx-20,topy+(by-topy)*0.55,6]].forEach(([x,y,r])=>o+=`<rect x="${x}" y="${y}" width="56" height="16" fill="${P.tape}" opacity=".9" transform="rotate(${r} ${x+28} ${y+8})"/>`);
+// specimen label
+const lw=250,lh=86,lx=sx+sw-lw-22,ly=sy+sh-lh-20;
+o+=`<rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" fill="#FBFAF6" stroke="${P.ink}" stroke-width="1"/>`;
+t(lx+14,ly+28,'Prunabilis laravelensis','G',19,P.ink,'font-style="italic"');
+t(lx+14,ly+52,'model:prune --chunk=1000','M',12,P.ink);
+t(lx+14,ly+72,'coll. 25 xii 2026 · sheet 10','M',11,'#5C665F');
+// hand note
+t(sx+30,sy+sh-30,'keep the fresh ones','H',22,P.stem,`transform="rotate(-3 ${sx+30} ${sy+sh-30})"`);
+o+='</g>';s.innerHTML=o;
+</script></body></html>
