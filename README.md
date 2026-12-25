@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amjadiqbal/laravel-prunable/main/art/banner-dark.png">
-  <img alt="laravel-prunable banner" src="https://raw.githubusercontent.com/amjadiqbal/laravel-prunable/main/art/banner-light.png">
+  <img alt="laravel-prunable: a herbarium sheet where stale leaves fall below the prunable() cut line" src="https://raw.githubusercontent.com/amjadiqbal/laravel-prunable/main/art/banner-light.png">
 </picture>
 
 Laravel's **Prunable** and **MassPrunable** models, and `model:prune`, for
