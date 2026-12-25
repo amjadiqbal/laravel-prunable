@@ -1,0 +1,8 @@
+# laravel-prunable
+> Laravel's Prunable / MassPrunable models and `model:prune` for Laravel Rust 0.5 (crate `laravel-rust`, needs a database driver).
+- impl Prunable for M { fn prunable() -> Builder<Self>; async fn pruning(&self) -> Result<()> (optional) }: row by row; runs pruning(), the model's deleting hook, Deleted<M>.
+- impl MassPrunable for M { fn prunable() -> Builder<Self> }: bulk DELETE ... ORDER BY key LIMIT chunk; no hooks/events.
+- prune::<M>(chunk) / mass_prune::<M>(chunk) -> Result<u64>; event ModelsPruned { model, table, count }.
+- Register: providers.add(PrunableServiceProvider::new(Pruner::new().model::<Post>().mass::<Log>())); schedule.command("model:prune").daily().
+- model:prune --model=A,b_table | --except=.. --chunk=1000 --pretend. Names match model name or table, case-insensitive.
+- Soft-deleted rows are included (no global scope); start from only_trashed() to prune trash only.

@@ -1,0 +1,37 @@
+[package]
+name = "laravel-prunable"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Laravel's Prunable and MassPrunable models for Laravel Rust: say which rows are stale on the model, and `model:prune` deletes them in chunks (--model, --except, --chunk, --pretend)."
+license = "MIT"
+repository = "https://github.com/amjadiqbal/laravel-prunable"
+documentation = "https://docs.rs/laravel-prunable"
+readme = "README.md"
+keywords = ["laravel", "prune", "database", "retention", "models"]
+categories = ["database", "web-programming", "command-line-utilities"]
+authors = ["Amjad Iqbal"]
+include = ["src/**/*", "tests/**/*", "README.md", "CHANGELOG.md", "llms.txt", "LICENSE"]
+
+[dependencies]
+laravel = { package = "laravel-rust", version = "0.5", default-features = false, features = ["database"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+laravel = { package = "laravel-rust", version = "0.5", default-features = false, features = ["database-sqlite"] }
+tokio = { version = "1.38", features = ["macros", "rt-multi-thread"] }
+
+[features]
+## Turn on a database driver of laravel-rust. Your app normally does this already; these exist so the
+## crate builds on its own (docs.rs, `cargo package`).
+sqlite = ["laravel/database-sqlite"]
+postgres = ["laravel/database-postgres"]
+mysql = ["laravel/database-mysql"]
+
+[package.metadata.docs.rs]
+features = ["sqlite"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
