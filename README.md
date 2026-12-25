@@ -37,9 +37,8 @@ impl Prunable for Post {
         Post::query().filter(Post::archived_at.lt(laravel::now() - (30 * 24).hours()))
     }
 
-    // Optional: runs before each post is deleted.
+    // Optional: runs before each post is deleted (remove its files, say).
     async fn pruning(&self) -> laravel::Result<()> {
-        laravel::storage::disk("public")?.delete(&self.cover_path).await?;
         Ok(())
     }
 }
